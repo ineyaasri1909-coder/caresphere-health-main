@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 210 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+
+    --primary: 205 80% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 174 62% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 210 15% 50%;
+
+    --accent: 174 50% 92%;
+    --accent-foreground: 174 62% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 15%;
+
+    --success: 152 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --info: 205 80% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 205 80% 36%;
+
+    --radius: 0.625rem;
+
+    --sidebar-bg: 210 50% 12%;
+    --sidebar-fg: 210 20% 85%;
+    --sidebar-active: 174 62% 40%;
+    --sidebar-active-fg: 0 0% 100%;
+    --sidebar-hover: 210 40% 18%;
+    --sidebar-border: 210 40% 20%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(205, 80%, 36%), hsl(174, 62%, 40%));
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(210, 20%, 98%) 100%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(210, 50%, 10%) 0%, hsl(210, 50%, 16%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(205, 80%, 30%) 0%, hsl(174, 62%, 35%) 50%, hsl(205, 80%, 42%) 100%);
+
+    --shadow-card: 0 1px 3px 0 hsl(210 50% 10% / 0.06), 0 1px 2px -1px hsl(210 50% 10% / 0.06);
+    --shadow-elevated: 0 4px 12px -2px hsl(210 50% 10% / 0.1), 0 2px 6px -2px hsl(210 50% 10% / 0.06);
+    --shadow-glow-primary: 0 0 20px -5px hsl(205 80% 36% / 0.3);
+    --shadow-glow-alert: 0 0 20px -5px hsl(0 72% 51% / 0.3);
+
+    --sidebar-background: 210 50% 12%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 174 62% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 18%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 210 40% 20%;
+    --sidebar-ring: 174 62% 40%;
+  }
+
+  .dark {
+    --background: 210 50% 6%;
+    --foreground: 210 20% 92%;
+    --card: 210 50% 10%;
+    --card-foreground: 210 20% 92%;
+    --popover: 210 50% 10%;
+    --popover-foreground: 210 20% 92%;
+    --primary: 205 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 174 62% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 15%;
+    --muted-foreground: 210 15% 55%;
+    --accent: 174 40% 15%;
+    --accent-foreground: 174 62% 60%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 40% 18%;
+    --input: 210 40% 18%;
+    --ring: 205 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-sidebar {
+    background: var(--gradient-sidebar);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow-primary {
+    box-shadow: var(--shadow-glow-primary);
+  }
+
+  .shadow-glow-alert {
+    box-shadow: var(--shadow-glow-alert);
+  }
+
+  .stat-card {
+    @apply bg-card rounded-lg p-5 shadow-card border border-border transition-all duration-200;
+  }
+
+  .stat-card:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-1px);
+  }
+
+  .risk-badge-low {
+    @apply bg-success/10 text-success px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .risk-badge-moderate {
+    @apply bg-warning/10 text-warning px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .risk-badge-high {
+    @apply bg-destructive/10 text-destructive px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .pulse-alert {
+    animation: pulse-ring 1.5s ease-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 hsl(0 72% 51% / 0.4); }
+    70% { box-shadow: 0 0 0 10px hsl(0 72% 51% / 0); }
+    100% { box-shadow: 0 0 0 0 hsl(0 72% 51% / 0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+
+  .animate-fade-in-delay-1 { animation: fade-in 0.4s ease-out 0.1s forwards; opacity: 0; }
+  .animate-fade-in-delay-2 { animation: fade-in 0.4s ease-out 0.2s forwards; opacity: 0; }
+  .animate-fade-in-delay-3 { animation: fade-in 0.4s ease-out 0.3s forwards; opacity: 0; }
+}
